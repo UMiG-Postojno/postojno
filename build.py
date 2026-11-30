@@ -76,8 +76,86 @@ body.fog #fogmsg{display:block}
 #closed.show{display:flex}
 #closed div{background:#fff;border:1px solid var(--line);padding:28px;max-width:30em}
 #closed a{font-size:.8rem;color:var(--muted)}
+
+/* --- mild 2000s --- */
+body{background:#c9d6e3 repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px);font-size:13px}
+html{font-size:13px}
+.wrap{max-width:900px;margin:14px auto;border:1px solid #7f9db9;box-shadow:0 0 12px rgba(0,0,0,.25)}
+header.head{background:linear-gradient(#ffffff,#dbe6f3 70%,#c5d6ea);border-bottom:3px solid #2b5797}
+.name b{color:#1c3f75;text-shadow:1px 1px 0 #fff}
+.nav{background:linear-gradient(#4a7cc0,#2b5797 55%,#1f4a85);border-top:1px solid #7ea4d9;padding:0 6px}
+.nav a{border-right:1px solid #1c3f75;box-shadow:inset 1px 0 0 rgba(255,255,255,.25);font-weight:700;font-size:12px;padding:8px 14px}
+.nav a:hover,.nav a.on{background:linear-gradient(#f7c766,#e8a317);color:#1d1d1d}
+.topbar{background:linear-gradient(#f4f7fb,#e3eaf3);font-size:11px}
+.topbar button{background:linear-gradient(#ffffff,#dfe7f1);border:1px solid #7f9db9;border-radius:2px;min-height:22px;font-size:11px}
+.search input{border:1px solid #7f9db9;font-size:12px;padding:3px 5px}
+.search button{background:linear-gradient(#5b8cd0,#2b5797);border:1px solid #1c3f75;border-radius:2px;padding:3px 10px;font-size:12px}
+aside .box{border:1px solid #9db3cf;background:#f6f9fc;border-radius:4px;overflow:hidden}
+aside .box h3{background:linear-gradient(#5f8fcf,#2f5d9e);font-size:12px;padding:5px 8px}
+aside .box h3::before{content:"» ";color:#f7c766}
+aside .alert h3{background:linear-gradient(#e0533f,#b3261e)}
+main h1{font-family:Verdana,Tahoma,sans-serif;font-size:18px;color:#1c3f75;border-bottom:2px solid #f0b43c}
+.news h2{font-size:14px}
+.news h2 a{color:#1c3f75}
+a{color:#0645ad}a:visited{color:#5a3696}
+.news{border-bottom:1px dashed #b8c7da}
+
+footer{background:linear-gradient(#e3eaf3,#cfdbea);border-top:3px solid #2b5797;font-size:11px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badges span,.badges button{display:inline-block;width:88px;height:31px;border:1px solid #555;font:bold 9px/1.1 Verdana,sans-serif;padding:3px;box-sizing:border-box;text-align:center}
+.counter{background:#000;color:#ff3b3b;font-size:15px}
+
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.search{margin-left:0;width:100%}.search input{flex:1}}
 @media(max-width:600px){html{font-size:14px}.nav a{padding:10px 12px}}
+/* --- ukryta wersja z 31.12.1999 (klik w przycisk ROK 2000 READY) --- */
+html.y2k body{background:repeating-linear-gradient(0deg,rgba(204,170,90,.18) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(204,170,90,.18) 0 1px,transparent 1px 22px) #fffbe0;font:14px/1.45 'Times New Roman',Times,serif;color:#000}
+html.y2k{font-size:14px}
+html.y2k .wrap{max-width:800px;margin:12px auto;border:4px ridge #c0c0c0;box-shadow:none;background:#fff;display:grid;grid-template-columns:170px minmax(0,1fr)}
+html.y2k .topbar{grid-column:1/-1;background:#000080;color:#ffff00;font:11px Arial,sans-serif;border-bottom:2px solid #ffcc00}
+html.y2k .topbar a{color:#ffff00}
+html.y2k .topbar button{background:#d4d0c8;border:2px outset #ffffff;border-radius:0;color:#000;font:11px Arial,sans-serif;min-height:20px}
+html.y2k header.head{grid-column:1/-1;background:linear-gradient(90deg,#002a80,#0057c8 60%,#2a8cff);border-bottom:4px double #ffcc00;padding:12px}
+html.y2k .name small{color:#cfe0ff;font:11px Arial,sans-serif}
+html.y2k .name b{font:italic 900 30px/1.1 'Arial Black',Arial,sans-serif;letter-spacing:-.5px;background:linear-gradient(#fff6a0,#ffd400 45%,#ff7a00 55%,#ff2400);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 #001a4d);transform:skewX(-6deg);display:inline-block;padding-right:6px;text-shadow:none}
+html.y2k .search input{border:2px inset #d4d0c8;border-radius:0;font:12px Arial,sans-serif}
+html.y2k .search button{background:#d4d0c8;color:#000;border:2px outset #fff;border-radius:0;font:bold 12px Arial,sans-serif}
+html.y2k .crumbs{grid-column:1/-1;background:#ffffcc;border-bottom:1px solid #999;font:11px Arial,sans-serif}
+html.y2k #sres{grid-column:1/-1}
+html.y2k .nav{grid-column:1;grid-row:5;display:flex;flex-direction:column;align-self:stretch;background:#c0c0c0;padding:8px 6px;gap:5px;border-right:2px groove #fff}
+html.y2k .nav a{background:linear-gradient(#f2f2f2,#b5b5b5);border:3px outset #e0e0e0;color:#000080;font:bold 12px Arial,sans-serif;padding:5px 7px;box-shadow:none}
+html.y2k .nav a::before{content:"► ";color:#cc0000}
+html.y2k .nav a.on,html.y2k .nav a:hover{border-style:inset;background:#ffff99;color:#cc0000}
+html.y2k .grid{grid-column:2;grid-row:5;grid-template-columns:minmax(0,1fr) 190px;gap:12px;padding:12px}
+html.y2k main h1{font:bold 22px 'Times New Roman',serif;color:#cc0000;border-bottom:3px groove #c0c0c0;padding-bottom:4px}
+html.y2k .news{border-bottom:2px groove #e0e0e0}
+html.y2k .news h2{font:bold 16px Arial,sans-serif}
+html.y2k .news h2 a{color:#0000ee;text-decoration:underline !important}
+html.y2k .meta{font:italic 11px Arial,sans-serif;color:#666}
+html.y2k a{color:#0000ee}
+html.y2k a:visited{color:#551a8b}
+html.y2k a:hover{color:#ff0000}
+html.y2k aside .box{border:2px outset #d4d0c8;border-radius:0;background:#fffff0;font:12px Arial,sans-serif}
+html.y2k aside .box h3{background:#000080;font:bold 11px Arial,sans-serif;padding:4px 6px}
+html.y2k aside .box h3::before{content:"■ ";color:#ffcc00}
+html.y2k aside .alert h3{background:#cc0000}
+html.y2k .cal .today{background:#cc0000}
+html.y2k .counter{background:#000;color:#00ff00;font:bold 16px 'Courier New',monospace;border:2px inset #888}
+html.y2k footer{grid-column:1/-1;grid-row:6;background:#000080;color:#e0e8ff;border-top:4px double #ffcc00;font:11px Arial,sans-serif}
+html.y2k footer a{color:#ffff66}
+html.y2k footer a:visited{color:#ffcc66}
+html.y2k footer details summary{color:#ffff66}
+html.y2k .oldnote{font:11px Arial,sans-serif;margin:0 0 6px}
+html.y2k .badges span{color:#000}
+html.y2k footer .badges span:nth-child(2){color:#fff}
+@media(max-width:760px){html.y2k .wrap{display:block}
+html.y2k footer{display:grid}
+html.y2k .nav{flex-direction:row;flex-wrap:wrap}
+html.y2k .nav a::before{content:""}
+html.y2k .grid{grid-template-columns:minmax(0,1fr)}}
+.oldnote{display:none}
+html.y2k .oldnote{display:block}
+.y2kbtn{cursor:pointer;font:inherit}
+
 """
 
 HERB = """<svg width="72" height="86" viewBox="0 0 72 86" role="img" aria-label="Herb Gminy Postojno">
@@ -85,7 +163,7 @@ HERB = """<svg width="72" height="86" viewBox="0 0 72 86" role="img" aria-label=
 <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".92">
 <path d="M12 16q6-5 12 0t12 0t12 0t12 0"/><path d="M12 25q6-5 12 0t12 0t12 0t12 0"/></g>
 <rect x="22" y="36" width="28" height="30" fill="#fff"/><rect x="22" y="36" width="28" height="8" fill="#b3261e"/>
-<text x="36" y="61" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1d1d1d">14</text>
+<text x="36" y="61" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1d1d1d">31</text>
 </svg>"""
 
 NAV = [
@@ -102,12 +180,12 @@ NAV = [
 def calendar_html():
     cal = calendar.Calendar(firstweekday=0)
     rows = []
-    for week in cal.monthdayscalendar(1979, 3):
+    for week in cal.monthdayscalendar(1999, 12):
         cells = []
         for i, d in enumerate(week):
             if d == 0:
                 cells.append("<td></td>")
-            elif d == 14:
+            elif d == 31:
                 cells.append(f'<td class="today">{d}</td>')
             elif i == 3:
                 cells.append(f'<td class="thu">{d}</td>')
@@ -115,21 +193,21 @@ def calendar_html():
                 cells.append(f"<td>{d}</td>")
         rows.append("<tr>" + "".join(cells) + "</tr>")
     head = "".join(f"<th>{d}</th>" for d in ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"])
-    return f'<table class="cal" aria-label="Marzec 1979"><tr>{head}</tr>{"".join(rows)}</table>'
+    return f'<table class="cal" aria-label="Grudzień 1999"><tr>{head}</tr>{"".join(rows)}</table>'
 
 
 SIDEBAR = f"""<aside>
 <div class="box alert"><h3>Komunikat</h3><div id="kom">W związku z awarią czwartku czwartek zostanie odpracowany w niedzielę w godz. 6.00–22.00.</div></div>
-<div class="box"><h3>Kalendarz</h3><div><p style="margin:0 0 6px;text-align:center"><b>Marzec 1979</b></p>{calendar_html()}</div></div>
+<div class="box"><h3>Kalendarz</h3><div><p style="margin:0 0 6px;text-align:center"><b>Grudzień 1999</b></p>{calendar_html()}</div></div>
 <div class="box"><h3>Pogoda</h3><div>Mgła. Widoczność: według potrzeb Urzędu.</div></div>
 <div class="box"><h3>Liczba mieszkańców</h3><div><b>2 417</b><br><span style="font-size:.8rem;color:#555">Stan ewidencyjny: 2 418. Różnicę prosimy zgłaszać w pokoju 13.</span></div></div>
-<div class="box"><h3>Licznik odwiedzin</h3><div>Jesteś naszym gościem nr<br><span class="counter" id="cnt">001979</span></div></div>
+<div class="box"><h3>Licznik odwiedzin</h3><div>Jesteś naszym gościem nr<br><span class="counter" id="cnt">001999</span></div></div>
 </aside>"""
 
 FOOTER = """<footer>
 <div><b>Urząd Miasta i Gminy Postojno</b><br>ul. Urzędowa 1, 05-999 Postojno<br>Tel. (0-22) 000-00-00 (nieczynny w czwartki)<br>E-mail: w trakcie nadawania</div>
 <div><a href="404.html">Deklaracja dostępności</a><br><a href="nota-prawna.html">Nota prawna</a><br><a href="404.html">Mapa strony</a><br><a href="403.html#rodo">Klauzula informacyjna RODO</a></div>
-<div><details><summary>Polityka cookies</summary>Gmina nie używa ciasteczek. Ciasteczka używają gminy.</details>© Urząd Miasta i Gminy Postojno 1979. Ostatnia aktualizacja strony: <span id="upd">14.03.1979</span></div>
+<div><details><summary>Polityka cookies</summary>Gmina nie używa ciasteczek. Ciasteczka używają gminy.</details><p class="oldnote">Najlepiej oglądać w Internet Explorer 5.0 w rozdzielczości 800×600.<br><a href="404.html">Dodaj do Ulubionych</a> | <a href="404.html">Ustaw jako stronę startową</a> | <a href="404.html">Księga gości</a></p><div class="badges"><button type="button" class="y2kbtn" id="y2k" aria-label="ROK 2000 READY" style="width:88px;height:31px;border:1px solid #555;background:#ffcc00;color:#000;font:bold 9px/1.1 Verdana,sans-serif;padding:3px">ROK 2000<br>READY ✓</button><span style="background:#2b5797;color:#fff">IE 5.0<br>800×600</span><span style="background:#e8e8e8">STRONA<br>W BUDOWIE</span></div>© Urząd Miasta i Gminy Postojno 1999. Ostatnia aktualizacja strony: <span id="upd">31.12.1999</span></div>
 <div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px">Serwis ma charakter satyryczny. Gmina Postojno, jej mieszkańcy, urzędnicy i mgła są fikcyjni. Wszelka zbieżność z rzeczywistością jest przypadkowa i podlega zgłoszeniu w pokoju 13.</div>
 </footer>"""
 
@@ -138,15 +216,16 @@ SCRIPT_COMMON = """
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const n=(parseInt(store.get('zb-visits')||'0',10)||0)+1;store.set('zb-visits',String(n));
-const cnt=$('#cnt');if(cnt)cnt.textContent=String(1978+n).padStart(6,'0');
-const upd=$('#upd');if(upd){const d=new Date();upd.textContent='14.03.1979 ('+d.toLocaleDateString('pl-PL')+')';}
+const cnt=$('#cnt');if(cnt)cnt.textContent=String(1998+n).padStart(6,'0');
+const upd=$('#upd');if(upd){const d=new Date();upd.textContent='31.12.1999 ('+d.toLocaleDateString('pl-PL')+')';}
 let size=15;document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{size=+b.dataset.fs;document.documentElement.style.fontSize=size+'px';}));
 const fogBtn=$('#fogbtn');if(fogBtn)fogBtn.addEventListener('click',()=>{document.body.classList.toggle('fog');fogBtn.setAttribute('aria-pressed',document.body.classList.contains('fog'));});
 const fogOff=$('#fogoff');if(fogOff)fogOff.addEventListener('click',e=>{e.preventDefault();document.body.classList.remove('fog');});
-const sf=$('#search');if(sf)sf.addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();const r=$('#sres');r.hidden=false;r.textContent=q?'Wyniki wyszukiwania dla „'+q+'”: 0. Nie znaleziono również innych wyników.':'Prosimy wpisać szukaną frazę. Pustych fraz Urząd nie wyszukuje od 1979 r.';});
+const sf=$('#search');if(sf)sf.addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();const r=$('#sres');r.hidden=false;r.textContent=q?'Wyniki wyszukiwania dla „'+q+'”: 0. Nie znaleziono również innych wyników.':'Prosimy wpisać szukaną frazę. Pustych fraz Urząd nie wyszukuje od 1999 r.';});
 const kom=$('#kom');if(kom){const d=(new Date().getDay()+3)%7;const ago=['','W dniu wczorajszym','Przedwczoraj','3 dni temu','4 dni temu','5 dni temu','6 dni temu'];
 const tail=['Trwa awaria czwartku. Prosimy zachować spokój i nie korzystać z czwartku do odwołania.',' wystąpiła awaria czwartku. Czwartek zostanie odpracowany w niedzielę w godz. 6.00–22.00.',' wystąpiła awaria czwartku. Czwartek zostanie odpracowany w niedzielę w godz. 6.00–22.00.',' wystąpiła awaria czwartku. Odpracowanie czwartku trwa dziś w godz. 6.00–22.00. Prosimy nie przeszkadzać.',' wystąpiła awaria czwartku. Odpracowanie czwartku zostało przełożone na najbliższą niedzielę.',' wystąpiła awaria czwartku. Odpracowanie czwartku zostało przełożone na najbliższą niedzielę.',' wystąpiła awaria czwartku. Uprzejmie informujemy, że jutro wystąpi kolejny czwartek. Za ewentualną awarię nie przepraszamy.'];
 kom.textContent=ago[d]+tail[d];}
+const y2k=$('#y2k');if(y2k)y2k.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('y2k');store.set('zb-y2k',on?'1':'0');});
 const closed=$('#closed');let seen=false;try{seen=sessionStorage.getItem('zb-thu')==='1'}catch(e){}
 if(closed&&new Date().getDay()===4&&!seen){closed.classList.add('show');$('#goon').addEventListener('click',e=>{e.preventDefault();closed.classList.remove('show');try{sessionStorage.setItem('zb-thu','1')}catch(err){}});}
 }
@@ -165,13 +244,14 @@ def page(fname, title, crumb, body, active=None, extra_script="", sidebar=True):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<script>try{{if(localStorage.getItem("zb-y2k")==="1")document.documentElement.classList.add("y2k")}}catch(e){{}}</script>
 <style>{CSS}</style>
 </head>
 <body>
 <div id="closed" role="dialog" aria-label="Strona nieczynna"><div><p><b>Strona internetowa Urzędu Miasta i Gminy Postojno jest nieczynna w czwartki.</b></p><p>Zapraszamy w piątek.</p><a href="#" id="goon">Kontynuuj mimo to (niezalecane)</a></div></div>
-<div id="fogmsg">Wersja kontrastowa została zastąpiona wersją mglistą zgodnie z uchwałą nr XII/4/79. <a href="#" id="fogoff">Wyłącz</a></div>
+<div id="fogmsg">Wersja kontrastowa została zastąpiona wersją mglistą zgodnie z uchwałą nr XII/4/99. <a href="#" id="fogoff">Wyłącz</a></div>
 <div class="wrap">
-<div class="topbar"><span>Dziś jest: środa, 14 marca 1979 r.</span>
+<div class="topbar"><span>Dziś jest: piątek, 31 grudnia 1999 r., godz. 23:59</span>
 <span class="tools">Rozmiar tekstu: <button data-fs="15" aria-label="Tekst normalny">A</button><button data-fs="17" aria-label="Tekst większy">A+</button><button data-fs="19" aria-label="Tekst największy">A++</button>
 <button id="fogbtn" aria-pressed="false">Wersja kontrastowa</button> <a href="bip.html">BIP</a></span></div>
 <header class="head">{HERB}<div class="name"><small>Oficjalna strona internetowa</small><b>Urząd Miasta i Gminy Postojno</b><small>Gmina miejsko-wiejska</small></div>
@@ -204,7 +284,7 @@ URZAD = """<h1>Urząd</h1>
 <tr><td>Niedziela</td><td>6.00–22.00 (odpracowanie czwartku)</td></tr></table></div>
 <h2>Kierownictwo</h2>
 <div class="scroll"><table class="t"><tr><th>Funkcja</th><th>Imię i nazwisko</th><th>Uwagi</th></tr>
-<tr><td>Burmistrz Miasta i Gminy (p.o.)</td><td>Ryszard Lipski</td><td>Pełniący obowiązki od 1979 r.</td></tr>
+<tr><td>Burmistrz Miasta i Gminy (p.o.)</td><td>Ryszard Lipski</td><td>Pełniący obowiązki od 1999 r.</td></tr>
 <tr><td>Zastępca Burmistrza ds. zwalczania decyzji Burmistrza</td><td>Leon Bednarczyk</td><td>Przyjmuje w godzinach pracy Burmistrza</td></tr>
 <tr><td>Sekretarz Gminy</td><td>Józef Pawlak</td><td>W trakcie przeszkolenia</td></tr>
 <tr><td>Wójt Honorowy</td><td>Stefan Ostaszewski</td><td>Przyjmuje wyłącznie weta</td></tr></table></div>
@@ -237,7 +317,7 @@ RADA = """<h1>Rada Miejska</h1>
 <h2>Transmisja sesji</h2>
 <div style="background:#111;color:#ccc;aspect-ratio:16/9;max-width:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.9rem">Transmisja niedostępna.<br>Sesja trwa.</div>
 <h2>Najbliższa sesja</h2>
-<p>14 marca 1979 r., godz. 10.00 (w toku).</p>
+<p>31 grudnia 1999 r., godz. 23.00 (w toku).</p>
 <p><a href="bip.html">Uchwały Rady Miejskiej »</a></p>"""
 
 
@@ -265,7 +345,7 @@ const el=document.getElementById('why'),def=el.textContent;const upd=()=>{const 
 # ---------- 404.html ----------
 E404 = """<div class="err"><div class="code">404</div>
 <h1 style="border:0">Strona nie istnieje</h1>
-<p>Strona nie istnieje od 14 marca 1979 r. Wcześniej również nie istniała.</p>
+<p>Strona nie istnieje od 31 grudnia 1999 r., godz. 23:59. Wcześniej również nie istniała.</p>
 <p>W przypadku odnalezienia strony prosimy o jej zwrot do Urzędu Miasta i Gminy (pokój 13).</p>
 <p style="font-size:.85rem;color:#555" id="again"></p>
 <p><a href="index.html">« Powrót do strony głównej</a></p></div>"""
@@ -278,7 +358,7 @@ else if(n>=3)a.textContent='Wydział Ewidencji uprzejmie prosi o zaprzestanie od
 
 # ---------- kontakt.html ----------
 KONTAKT = """<h1>Formularz kontaktowy</h1>
-<p>Urząd Miasta i Gminy Postojno zaprasza mieszkańców do kontaktu za pośrednictwem formularza. Szacowany czas odpowiedzi: <b id="eta">14</b> dni roboczych.</p>
+<p>Urząd Miasta i Gminy Postojno zaprasza mieszkańców do kontaktu za pośrednictwem formularza. Szacowany czas odpowiedzi: <b id="eta">14</b> dni roboczych. Prosimy nie przesyłać załączników większych niż 1,44 MB.</p>
 <form id="cf" novalidate style="max-width:560px">
 <style>
 #cf label{display:block;font-weight:700;margin:14px 0 4px;font-size:.9rem}
@@ -359,7 +439,7 @@ $('cf').addEventListener('submit',e=>{e.preventDefault();if(send.disabled)return
 #    numer wpisu, "wprowadzono" = prawdziwa data dodania (RRRR-MM-DD).
 #    Strona główna pokazuje 5 pierwszych wpisów, archiwum pokazuje wszystkie.
 #  - UCHWALY: dopisz słownik; każda uchwała dostaje własną podstronę.
-#    Uchwała XII/1/78 jest zaczerniona na stałe i nie ma podstrony.
+#    Uchwała XII/1/98 jest zaczerniona na stałe i nie ma podstrony.
 #  - PRZEDMIOTY: przedmioty się dopisuje, nigdy nie skreśla.
 #  - ZAMOWIENIA, BUDZET_*, OGLOSZENIA: jak wyżej.
 #  Po zmianach uruchom:  python3 build.py
@@ -380,7 +460,7 @@ AKTUALNOSCI = [
         "tytul": "Gmina Postojno uruchamia swoją stronę internetową",
         "zajawka": "Uprzejmie informuje się mieszkańców, że z dniem dzisiejszym Urząd Miasta i Gminy Postojno uruchamia oficjalną stronę internetową. Strona jest czynna całodobowo, z wyjątkiem czwartków.",
         "tresc": """<p class="lead">Uprzejmie informuje się mieszkańców, że z dniem dzisiejszym Urząd Miasta i Gminy Postojno uruchamia oficjalną stronę internetową.</p>
-<p>Strona została przygotowana na podstawie <a href="uchwala-xiv-2-79.html">uchwały nr XIV/2/79</a> w sprawie unowocześnienia kontaktu z mieszkańcem. Uchwałę przyjęto głosami Klubu przy Oknie i Klubu przy Drzwiach, przy jednym głosie wstrzymującym się, którego pochodzenia nie ustalono.</p>
+<p>Strona została przygotowana na podstawie <a href="uchwala-xiv-2-99.html">uchwały nr XIV/2/99</a> w sprawie unowocześnienia kontaktu z mieszkańcem. Uchwałę przyjęto głosami Klubu przy Oknie i Klubu przy Drzwiach, przy jednym głosie wstrzymującym się, którego pochodzenia nie ustalono.</p>
 <p>Na stronie mieszkańcy znajdą aktualne komunikaty, informacje o pracy Urzędu, Biuletyn Informacji Publicznej oraz formularz kontaktowy. Część działów jest w trakcie przygotowania. Prosimy nie zgłaszać tego faktu.</p>
 <p>Przypomina się, że strona internetowa nie zastępuje osobistej wizyty w Urzędzie. Osobista wizyta w Urzędzie również nie zastępuje strony internetowej.</p>
 <p>Strona jest czynna całodobowo, z wyjątkiem czwartków.</p>
@@ -389,8 +469,8 @@ AKTUALNOSCI = [
     {
         "nr": 2, "wprowadzono": "2026-11-30", "autor": "Biuro Wójta Honorowego",
         "tytul": "Wójt Honorowy zgłosił weto do uruchomienia strony",
-        "zajawka": "Wójt Honorowy Stefan Ostaszewski zgłosił weto do uchwały nr XIV/2/79. Weto zostało opublikowane na stronie internetowej Urzędu. Strona działa zgodnie z wetem.",
-        "tresc": """<p>Wójt Honorowy Stefan Ostaszewski zgłosił weto do <a href="uchwala-xiv-2-79.html">uchwały nr XIV/2/79</a> w sprawie unowocześnienia kontaktu z mieszkańcem.</p>
+        "zajawka": "Wójt Honorowy Stefan Ostaszewski zgłosił weto do uchwały nr XIV/2/99. Weto zostało opublikowane na stronie internetowej Urzędu. Strona działa zgodnie z wetem.",
+        "tresc": """<p>Wójt Honorowy Stefan Ostaszewski zgłosił weto do <a href="uchwala-xiv-2-99.html">uchwały nr XIV/2/99</a> w sprawie unowocześnienia kontaktu z mieszkańcem.</p>
 <div class="doc"><p><b>WETO</b></p><p>Treść: Wetuję.</p><p>Uzasadnienie: Jak wyżej.</p><p style="text-align:right">(–) Stefan Ostaszewski<br>Wójt Honorowy</p></div>
 <p>Zgodnie z procedurą weto zostało opublikowane na stronie internetowej Urzędu, której dotyczy. Strona działa zgodnie z wetem.</p>""",
     },
@@ -399,7 +479,7 @@ AKTUALNOSCI = [
         "tytul": "Komunikat w sprawie awarii czwartku",
         "zajawka": "W związku z awarią ostatniego czwartku czwartek zostanie odpracowany w najbliższą niedzielę. Mieszkańcy, którzy przeżyli ostatni czwartek, proszeni są o zgłoszenie tego faktu w okienku nr 4.",
         "tresc": """<div class="doc">
-<p>URZĄD MIASTA I GMINY POSTOJNO<br>Wydział Kalendarza i Dni Tygodnia<br>Znak: KAL-IV/79/czw.</p>
+<p>URZĄD MIASTA I GMINY POSTOJNO<br>Wydział Kalendarza i Dni Tygodnia<br>Znak: KAL-IV/99/czw.</p>
 <p style="text-align:center"><b>KOMUNIKAT</b><br>w sprawie awarii czwartku</p>
 <p>Uprzejmie informuje się mieszkańców, że w związku z awarią ostatniego czwartku czwartek zostanie odpracowany w najbliższą niedzielę w godz. 6.00–22.00.</p>
 <p>Mieszkańcy, którzy przeżyli ostatni czwartek, proszeni są o zgłoszenie tego faktu w okienku nr 4. Zgłoszeń nie przyjmuje się w czwartki.</p>
@@ -431,7 +511,7 @@ AKTUALNOSCI = [
         "nr": 5, "wprowadzono": "2026-11-30", "autor": "Wydział Klimatu i Spraw Wilgotnych",
         "tytul": "Mgła pracuje dla ciebie",
         "zajawka": "Przypominamy, że mgła jest pracownikiem gminy i posiada prawo wstępu do lokali mieszkalnych. Prosimy nie zamykać przed nią okien.",
-        "tresc": """<p class="lead">Wydział Klimatu i Spraw Wilgotnych przypomina, że zgodnie z <a href="uchwala-xii-4-79.html">uchwałą nr XII/4/79</a> mgła jest pracownikiem Urzędu Miasta i Gminy zatrudnionym w pełnym wymiarze czasu pracy.</p>
+        "tresc": """<p class="lead">Wydział Klimatu i Spraw Wilgotnych przypomina, że zgodnie z <a href="uchwala-xii-4-99.html">uchwałą nr XII/4/99</a> mgła jest pracownikiem Urzędu Miasta i Gminy zatrudnionym w pełnym wymiarze czasu pracy.</p>
 <figure class="poster"><img src="plakat-mgla.jpg" alt="Plakat: MGŁA PRACUJE DLA CIEBIE. Nie zamykaj przed nią okien. Mgła wpływa przez okno." width="900" height="1320"><figcaption>Plakat Wydziału Klimatu i Spraw Wilgotnych.</figcaption></figure>
 <p>Mgła wykonuje czynności służbowe od zmierzchu do świtu oraz w pozostałych godzinach. Mieszkańcy proszeni są o:</p>
 <ul>
@@ -439,13 +519,13 @@ AKTUALNOSCI = [
 <li>niepytanie mgły o legitymację służbową (mgła nie posiada legitymacji, ponieważ nie mieści się na zdjęciu),</li>
 <li>niezgłaszanie mgły jako nadwyżki w ramach kampanii „Policz sąsiadów”.</li>
 </ul>
-<p>Ocena okresowa mgły za rok 1978: zadowalająca.</p>
+<p>Ocena okresowa mgły za rok 1999: zadowalająca. Prosimy nie mylić mgły z dymem.</p>
 <p class="sign">Danuta Mazurek<br>Kierownik Wydziału Klimatu i Spraw Wilgotnych</p>""",
     },
 ]
 
 UCHWALY = [
-    {"nr": "XIV/2/79", "slug": "uchwala-xiv-2-79", "w_sprawie": "unowocześnienia kontaktu z mieszkańcem",
+    {"nr": "XIV/2/99", "slug": "uchwala-xiv-2-99", "w_sprawie": "unowocześnienia kontaktu z mieszkańcem",
      "status": "obowiązuje (zawetowana)",
      "paragrafy": ["Uruchamia się stronę internetową Urzędu Miasta i Gminy Postojno.",
                    "Strona jest czynna całodobowo, z wyjątkiem czwartków.",
@@ -453,27 +533,27 @@ UCHWALY = [
                    "Wykonanie uchwały powierza się Sekretarzowi Gminy (w trakcie przeszkolenia).",
                    "Uchwała wchodzi w życie z dniem podjęcia."],
      "uwagi": "Weto Wójta Honorowego nie wstrzymuje wykonania uchwały. Uchwała nie wstrzymuje weta."},
-    {"nr": "XIII/7/79", "slug": "uchwala-xiii-7-79", "w_sprawie": "uchylenia uchwały nr XIII/6/79",
-     "status": "uchylona uchwałą nr XIII/8/79 (w trakcie podejmowania)",
-     "paragrafy": ["Uchyla się uchwałę nr XIII/6/79.",
-                   "W przypadku uchylenia niniejszej uchwały przywraca się uchwałę nr XIII/6/79 w brzmieniu sprzed jej uchylenia.",
+    {"nr": "XIII/7/99", "slug": "uchwala-xiii-7-99", "w_sprawie": "uchylenia uchwały nr XIII/6/99",
+     "status": "uchylona uchwałą nr XIII/8/99 (w trakcie podejmowania)",
+     "paragrafy": ["Uchyla się uchwałę nr XIII/6/99.",
+                   "W przypadku uchylenia niniejszej uchwały przywraca się uchwałę nr XIII/6/99 w brzmieniu sprzed jej uchylenia.",
                    "Uchwała wchodzi w życie z dniem podjęcia."],
      "uwagi": "Projekt Klubu przy Oknie. Klub przy Drzwiach głosował za, ponieważ siedział wtedy przy Oknie."},
-    {"nr": "XIII/6/79", "slug": "uchwala-xiii-6-79", "w_sprawie": "uchylenia uchwały nr XIII/5/79",
+    {"nr": "XIII/6/99", "slug": "uchwala-xiii-6-99", "w_sprawie": "uchylenia uchwały nr XIII/5/99",
      "status": "przywrócona",
-     "paragrafy": ["Uchyla się uchwałę nr XIII/5/79.", "Uchwała wchodzi w życie z dniem podjęcia."],
+     "paragrafy": ["Uchyla się uchwałę nr XIII/5/99.", "Uchwała wchodzi w życie z dniem podjęcia."],
      "uwagi": "Projekt Klubu przy Drzwiach."},
-    {"nr": "XIII/5/79", "slug": "uchwala-xiii-5-79", "w_sprawie": "uchylenia uchwały nr XIII/4/79",
+    {"nr": "XIII/5/99", "slug": "uchwala-xiii-5-99", "w_sprawie": "uchylenia uchwały nr XIII/4/99",
      "status": "nie dotyczy",
-     "paragrafy": ["Uchyla się uchwałę nr XIII/4/79.", "Uchwała wchodzi w życie z dniem podjęcia."],
+     "paragrafy": ["Uchyla się uchwałę nr XIII/4/99.", "Uchwała wchodzi w życie z dniem podjęcia."],
      "uwagi": "Uchwała uchyla uchwałę, która nie weszła w życie. Rada uznała, że na wszelki wypadek."},
-    {"nr": "XIII/4/79", "slug": "uchwala-xiii-4-79", "w_sprawie": "przyjęcia strategii rozwoju gminy",
+    {"nr": "XIII/4/99", "slug": "uchwala-xiii-4-99", "w_sprawie": "przyjęcia strategii rozwoju gminy",
      "status": "utraciła moc w chwili podjęcia",
-     "paragrafy": ["Przyjmuje się strategię rozwoju Gminy Postojno na lata 1979–1979.",
+     "paragrafy": ["Przyjmuje się strategię rozwoju Gminy Postojno na lata 1999–1999.",
                    "Strategia stanowi <a href=\"404.html\">załącznik nr 1</a> do uchwały.",
                    "Uchwała wchodzi w życie z dniem podjęcia."],
      "uwagi": "W chwili podjęcia uchwały wystąpiła awaria czwartku."},
-    {"nr": "XII/4/79", "slug": "uchwala-xii-4-79", "w_sprawie": "uprawnień mgły do wstępu do lokali mieszkalnych",
+    {"nr": "XII/4/99", "slug": "uchwala-xii-4-99", "w_sprawie": "uprawnień mgły do wstępu do lokali mieszkalnych",
      "status": "obowiązuje",
      "paragrafy": ["Mgła ma prawo wstępu do lokali mieszkalnych, użytkowych i niezamieszkałych na terenie gminy.",
                    "Mgła nie ma obowiązku pukania.",
@@ -487,23 +567,23 @@ PRZEDMIOTY = [
     ("Krzesło nr 7 (sala obrad)", "Każdorazowo stoi przy Oknie. Przestawianie nie przynosi rezultatu."),
     ("Pieczątka „ZATWIERDZONO”", "Odbija się samoczynnie. Wszystkie odbite dokumenty uznaje się za zatwierdzone."),
     ("Parasol czarny", "Otwiera się wyłącznie w pomieszczeniach. Obecnie zaginiony (zob. ogłoszenia drobne)."),
-    ("Segregator z napisem „1978”", "Pusty. Nie daje się zamknąć."),
+    ("Segregator z napisem „1998”", "Pusty. Nie daje się zamknąć."),
 ]
 
 ZAMOWIENIA = [
-    ("ZP/1/79", "Dostawa jednego czwartku, fabrycznie nowego", "przetarg nieograniczony",
+    ("ZP/1/99", "Dostawa jednego czwartku, fabrycznie nowego", "przetarg nieograniczony",
      "unieważnione: termin składania ofert przypadał w czwartek"),
-    ("ZP/2/79", "Zakup mgły na zapas (500 m³)", "z wolnej ręki",
+    ("ZP/2/99", "Zakup mgły na zapas (500 m³)", "z wolnej ręki",
      "w toku: dostawca nie przestaje dostarczać"),
-    ("ZP/3/79", "Dostawa 40 pustych segregatorów do Wydziału nr 9", "zapytanie ofertowe",
+    ("ZP/3/99", "Dostawa 40 pustych segregatorów do Wydziału nr 9", "zapytanie ofertowe",
      "zrealizowane; odbiorca nieustalony"),
-    ("ZP/4/79", "Remont sali obrad: wymiana okna na drzwi lub drzwi na okno", "przetarg ograniczony",
+    ("ZP/4/99", "Remont sali obrad: wymiana okna na drzwi lub drzwi na okno", "przetarg ograniczony",
      "zawieszone do czasu porozumienia klubów"),
-    ("ZP/5/79", "Wykonanie strony internetowej Urzędu", "zamówienie poniżej progu",
+    ("ZP/5/99", "Wykonanie strony internetowej Urzędu", "zamówienie poniżej progu",
      "zrealizowane przed ogłoszeniem"),
 ]
 
-ZP1_OGLOSZENIE = """<div class="doc"><p><b>OGŁOSZENIE O ZAMÓWIENIU ZP/1/79</b><br>Dostawa jednego czwartku, fabrycznie nowego</p>
+ZP1_OGLOSZENIE = """<div class="doc"><p><b>OGŁOSZENIE O ZAMÓWIENIU ZP/1/99</b><br>Dostawa jednego czwartku, fabrycznie nowego</p>
 <p>1. Przedmiot zamówienia: czwartek kompletny, 24-godzinny, z gwarancją wystąpienia.</p>
 <p>2. Wymagania: czwartek nie może być używany, odpracowany ani pochodzić z demobilu. Zamawiający dopuszcza czwartki z innych gmin pod warunkiem zgodności strefy czasowej.</p>
 <p>3. Kryteria oceny ofert: cena 40%, punktualność 60%.</p>
@@ -532,6 +612,7 @@ OGLOSZENIA = [
     "Zaginął parasol, czarny, otwiera się tylko w pomieszczeniach. Znalazcę prosimy o kontakt z Urzędem (rejestr przedmiotów, poz. 3).",
     "Oddam w dobre ręce nadwyżkę. Spokojna, nie je. Kontakt: rodzina Kowalczyków.",
     "Kupię dzień tygodnia, dowolny, byle nie czwartek. Oferty w okienku nr 4.",
+    "Sprzedam telefon komórkowy, mało używany. Zasięg wyłącznie przy wieży ciśnień.",
 ]
 
 
@@ -543,7 +624,7 @@ def news_card(a, full_link=True):
     more = f'<a class="more" href="wpis-{a["nr"]}.html">Czytaj więcej »</a>' if full_link else ""
     return f"""<article class="news">
 <h2><a href="wpis-{a['nr']}.html" style="text-decoration:none">{a['tytul']}</a></h2>
-<div class="meta">Opublikowano: 14.03.1979 · Autor: {a['autor']} · <span class="num">wpis nr {a['nr']}</span></div>
+<div class="meta">Opublikowano: 31.12.1999 · Autor: {a['autor']} · <span class="num">wpis nr {a['nr']}</span></div>
 <p>{a['zajawka']}</p>{more}
 </article>"""
 
@@ -559,7 +640,7 @@ for i, a in enumerate(by_nr):
     prev = f'<a href="wpis-{by_nr[i-1]["nr"]}.html">« {by_nr[i-1]["tytul"]}</a>' if i > 0 else "<span></span>"
     nxt = f'<a href="wpis-{by_nr[i+1]["nr"]}.html">{by_nr[i+1]["tytul"]} »</a>' if i + 1 < len(by_nr) else "<span></span>"
     body = f"""<h1>{a['tytul']}</h1>
-<div class="meta">Opublikowano: 14.03.1979 · Autor: {a['autor']} · Wpis nr {a['nr']} · Data wprowadzenia do systemu: {pl_date(a['wprowadzono'])}</div>
+<div class="meta">Opublikowano: 31.12.1999 · Autor: {a['autor']} · Wpis nr {a['nr']} · Data wprowadzenia do systemu: {pl_date(a['wprowadzono'])}</div>
 {a['tresc']}
 <div class="pager">{prev}{nxt}</div>
 <p style="font-size:.85rem"><a href="archiwum.html">Archiwum aktualności</a></p>"""
@@ -573,10 +654,10 @@ for a in sorted(AKTUALNOSCI, key=lambda a: -a["nr"]):
 arch = ""
 for g, items in groups.items():
     arch += f"<h2>{g}</h2><ul class='arch'>" + "".join(
-        f'<li><a href="wpis-{a["nr"]}.html">{a["tytul"]}</a> <span class="num">wpis nr {a["nr"]} · opublikowano 14.03.1979</span></li>'
+        f'<li><a href="wpis-{a["nr"]}.html">{a["tytul"]}</a> <span class="num">wpis nr {a["nr"]} · opublikowano 31.12.1999</span></li>'
         for a in items) + "</ul>"
 ARCH = f"""<h1>Archiwum aktualności</h1>
-<p>Wszystkie aktualności opublikowano 14 marca 1979 r. Dla wygody mieszkańców wpisy pogrupowano według daty wprowadzenia do systemu, która nie ma znaczenia urzędowego.</p>
+<p>Wszystkie aktualności opublikowano 31 grudnia 1999 r. Dla wygody mieszkańców wpisy pogrupowano według daty wprowadzenia do systemu, która nie ma znaczenia urzędowego.</p>
 {arch}"""
 page("archiwum.html", "Archiwum – Gmina Postojno", "Archiwum aktualności", ARCH, "index.html")
 
@@ -589,23 +670,23 @@ for u in UCHWALY:
     pars = "".join(f"<p>§ {i}. {t}</p>" for i, t in enumerate(u["paragrafy"], 1))
     body = f"""<h1>Uchwała nr {u['nr']}</h1>
 <p>Status: <span class="status">{u['status']}</span></p>
-<div class="doc"><p style="text-align:center"><b>UCHWAŁA NR {u['nr']}<br>RADY MIEJSKIEJ W POSTOJNIE</b><br>z dnia 14 marca 1979 r.<br>w sprawie {u['w_sprawie']}</p>
-<p>Na podstawie uchwały nr XII/1/78 Rada Miejska w Postojnie uchwala, co następuje:</p>{pars}</div>
+<div class="doc"><p style="text-align:center"><b>UCHWAŁA NR {u['nr']}<br>RADY MIEJSKIEJ W POSTOJNIE</b><br>z dnia 31 grudnia 1999 r.<br>w sprawie {u['w_sprawie']}</p>
+<p>Na podstawie uchwały nr XII/1/98 Rada Miejska w Postojnie uchwala, co następuje:</p>{pars}</div>
 <p style="font-size:.88rem;color:#555">Uwagi: {u['uwagi']}</p>
 <p><a href="bip.html">« Powrót do BIP</a></p>"""
     page(f"{u['slug']}.html", f"Uchwała {u['nr']}", f'<a href="bip.html">BIP</a> › Uchwała nr {u["nr"]}', body, "bip.html")
 
 # ---------- bip.html ----------
 rows = "".join(f'<tr><td><a href="{u["slug"]}.html">{u["nr"]}</a></td><td>{u["w_sprawie"]}</td><td>{u["status"]}</td></tr>' for u in UCHWALY)
-rows += '<tr><td><a href="#xii-1-78">XII/1/78</a></td><td><span class="red">xxxxxxxxxxxxxxxxxxxx</span></td><td>obowiązuje bezterminowo</td></tr>'
+rows += '<tr><td><a href="#xii-1-98">XII/1/98</a></td><td><span class="red">xxxxxxxxxxxxxxxxxxxx</span></td><td>obowiązuje bezterminowo</td></tr>'
 przed = "".join(f"<tr><td>{i}</td><td>{n}</td><td>{u}</td></tr>" for i, (n, u) in enumerate(PRZEDMIOTY, 1))
 BIP = f"""<h1>Biuletyn Informacji Publicznej</h1>
 <p><a href="#uchwaly">Uchwały</a> · <a href="budzet.html">Budżet gminy</a> · <a href="zamowienia.html">Zamówienia publiczne</a> · <a href="#rejestr">Rejestr przedmiotów</a> · <a href="403.html#oswiadczenia">Oświadczenia majątkowe</a> · <a href="403.html#bip">Rejestr zarządzeń</a></p>
 <h2 id="uchwaly">Uchwały Rady Miejskiej</h2>
 <div class="scroll"><table class="t"><tr><th>Numer</th><th>W sprawie</th><th>Status</th></tr>{rows}</table></div>
-<h2 id="xii-1-78">Uchwała nr XII/1/78</h2>
+<h2 id="xii-1-98">Uchwała nr XII/1/98</h2>
 <div class="doc">
-<p style="text-align:center"><b>UCHWAŁA NR XII/1/78<br>RADY MIEJSKIEJ W POSTOJNIE</b><br>z dnia <span class="red">xx xxxxxx</span> 1978 r.<br>w sprawie <span class="red">xxxxxxxxxxxxxxxxxxxxxxxxx</span></p>
+<p style="text-align:center"><b>UCHWAŁA NR XII/1/98<br>RADY MIEJSKIEJ W POSTOJNIE</b><br>z dnia <span class="red">xx xxxxxx</span> 1998 r.<br>w sprawie <span class="red">xxxxxxxxxxxxxxxxxxxxxxxxx</span></p>
 <p>Na podstawie <span class="red">xxxxxxxxxxxxxxxx</span>, Rada Miejska w Postojnie, działając przy jednym stole, uchwala, co następuje:</p>
 <p>§ 1. Gmina pozostaje w stanie <span class="red">xxxxxxxxxxxx</span> do czasu przyjęcia <span class="red">xxxxxxxxxxxxxxxxxxx</span>.</p>
 <p>§ 2. <span class="red">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span> nie podlega korekcie.</p>
@@ -622,7 +703,7 @@ page("bip.html", "BIP Gminy Postojno", "Biuletyn Informacji Publicznej", BIP, "b
 zr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in ZAMOWIENIA)
 ZAM = f"""<h1>Zamówienia publiczne</h1>
 <div class="scroll"><table class="t"><tr><th>Nr</th><th>Przedmiot zamówienia</th><th>Tryb</th><th>Status</th></tr>{zr}</table></div>
-<h2>Ogłoszenie o zamówieniu ZP/1/79</h2>{ZP1_OGLOSZENIE}
+<h2>Ogłoszenie o zamówieniu ZP/1/99</h2>{ZP1_OGLOSZENIE}
 <p><a href="bip.html">« Powrót do BIP</a></p>"""
 page("zamowienia.html", "Zamówienia – Gmina Postojno", '<a href="bip.html">BIP</a> › Zamówienia publiczne', ZAM, "bip.html")
 
@@ -632,14 +713,14 @@ w_sum = sum(v for _, v in BUDZET_WYDATKI)
 deficyt = w_sum - d_sum
 dr = "".join(f'<tr><td>{n}</td><td style="text-align:right;white-space:nowrap">{fmt(v)}</td></tr>' for n, v in BUDZET_DOCHODY)
 wr = "".join(f'<tr><td>{n}</td><td style="text-align:right;white-space:nowrap">{fmt(v)}</td></tr>' for n, v in BUDZET_WYDATKI)
-BUD = f"""<h1>Budżet Gminy Postojno na rok 1979</h1>
-<p>Budżet obowiązuje w roku 1979 oraz w latach następnych, które również są rokiem 1979.</p>
+BUD = f"""<h1>Budżet Gminy Postojno na rok 1999</h1>
+<p>Budżet obowiązuje w roku 1999 oraz w latach następnych, które również są rokiem 1999.</p>
 <h2>Dochody</h2><div class="scroll"><table class="t"><tr><th>Pozycja</th><th style="text-align:right">Kwota</th></tr>{dr}
 <tr><th>Razem dochody</th><th style="text-align:right;white-space:nowrap">{fmt(d_sum)}</th></tr></table></div>
 <h2>Wydatki</h2><div class="scroll"><table class="t"><tr><th>Pozycja</th><th style="text-align:right">Kwota</th></tr>{wr}
 <tr><th>Razem wydatki</th><th style="text-align:right;white-space:nowrap">{fmt(w_sum)}</th></tr></table></div>
 <h2>Wynik</h2>
-<p>Deficyt w wysokości {fmt(deficyt)} pokrywa się przesunięciem wydatków na czwartek 14 grudnia 1978 r., który nie wystąpił. Budżet jest zrównoważony.</p>
+<p>Deficyt w wysokości {fmt(deficyt)} pokrywa się przesunięciem wydatków na czwartek 30 grudnia 1999 r., który nie wystąpił. Budżet jest zrównoważony.</p>
 <p style="font-size:.85rem;color:#555">Projekty budżetu Klubu przy Oknie i Klubu przy Drzwiach różniły się wyłącznie kolejnością pozycji. Przyjęto kolejność alfabetyczną, której nie zastosowano.</p>
 <p><a href="bip.html">« Powrót do BIP</a></p>"""
 page("budzet.html", "Budżet – Gmina Postojno", '<a href="bip.html">BIP</a> › Budżet gminy', BUD, "bip.html")
@@ -667,7 +748,7 @@ page("mieszkancy.html", "Dla mieszkańca – Gmina Postojno", "Dla mieszkańca",
 
 DRUK = """<h1>Wniosek o wydanie zaświadczenia o nieistnieniu</h1>
 <div class="doc">
-<p>Postojno, dnia 14.03.1979 r.</p>
+<p>Postojno, dnia 31.12.1999 r.</p>
 <p>Wnioskodawca: ........................................................<br>(imię i nazwisko osoby nieistniejącej)</p>
 <p style="text-align:center"><b>WNIOSEK</b></p>
 <p>Zwracam się z prośbą o wydanie zaświadczenia stwierdzającego, że nie istnieję / nie istnieje* osoba wskazana powyżej.</p>
