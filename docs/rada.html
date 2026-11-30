@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rada Miejska w Postojnie</title>
+<script>try{if(localStorage.getItem("zb-y2k")==="1")document.documentElement.classList.add("y2k")}catch(e){}</script>
+<style>
+/* VOICE  urzędowy deadpan: zwyczajna strona gminy, w której nic nie działa jak trzeba
+   IDEA   typowa strona urzędu gminy z BIP-em, licznikiem odwiedzin i ramkami w kolumnie bocznej
+   PICTURE herb gminy i aktualności; dziwność tylko w treści
+   COLOUR biel, granat urzędowy, szare ramki, czerwień do komunikatów
+   TYPE   Verdana/Tahoma, jak na prawdziwej stronie gminy
+   LAYOUT nagłówek z herbem, poziome menu, treść + kolumna boczna; na telefonie jedna kolumna */
+:root{color-scheme:light;--bg:#e9ecef;--paper:#fff;--ink:#1d1d1d;--muted:#555;--navy:#1f4a7c;--navy2:#163a62;--line:#c9ced4;--soft:#f3f5f7;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{font-size:15px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Verdana,Tahoma,Geneva,sans-serif;overflow-x:clip}
+a{color:var(--navy)}a:hover{color:var(--red)}
+.wrap{max-width:1080px;margin:0 auto;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:6px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.topbar .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.topbar button{font:inherit;font-size:.8rem;min-height:30px;padding:2px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;border-radius:3px}
+.topbar button:focus-visible,.nav a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header.head{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:18px 16px;background:linear-gradient(#fff,#f2f5f9);border-bottom:4px solid var(--navy)}
+header.head svg{flex:none}
+.name small{display:block;font-size:.85rem;color:var(--muted)}
+.name b{display:block;font:700 clamp(1.5rem,3.5vw,2.1rem)/1.1 Georgia,'Times New Roman',serif;color:var(--navy2)}
+.search{margin-left:auto;display:flex;gap:6px}
+.search input{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);width:12em}
+.search button{font:inherit;padding:6px 12px;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
+.nav{display:flex;flex-wrap:wrap;background:var(--navy)}
+.nav a{color:#fff;text-decoration:none;padding:11px 16px;font-size:.9rem;border-right:1px solid var(--navy2)}
+.nav a:hover,.nav a.on{background:var(--navy2);color:#fff}
+.crumbs{padding:8px 16px;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;padding:20px 16px 28px}
+main h1{font:700 1.6rem/1.2 Georgia,'Times New Roman',serif;color:var(--navy2);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+main h2{font-size:1.1rem;color:var(--navy2);margin:22px 0 8px}
+.news{border-bottom:1px dotted var(--line);padding:14px 0}
+.news h2{margin:0 0 4px;font-size:1.15rem}
+.meta{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.more{font-size:.85rem}
+.lead{font-weight:700}
+.sign{text-align:right;font-style:italic;margin-top:14px}
+aside .box{border:1px solid var(--line);margin-bottom:16px;font-size:.88rem}
+aside .box h3{margin:0;padding:7px 10px;background:var(--navy);color:#fff;font-size:.85rem;font-weight:700}
+aside .box div{padding:10px}
+aside .alert h3{background:var(--red)}
+.cal{width:100%;border-collapse:collapse;text-align:center;font-size:.8rem}
+.cal th,.cal td{padding:3px 0}
+.cal th{color:var(--muted);font-weight:400}
+.cal .thu{color:#999;text-decoration:line-through}
+.cal .today{background:var(--navy);color:#fff;font-weight:700}
+.counter{font:700 1.3rem/1 'Courier New',monospace;letter-spacing:3px;background:#111;color:#7CFC00;padding:6px 8px;display:inline-block}
+table.t{border-collapse:collapse;width:100%;font-size:.9rem}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.scroll{overflow-x:auto}
+.red{background:#111;color:#111;user-select:none;padding:0 2px}
+.note{background:#fff8e1;border:1px solid #e6d38a;padding:10px 12px;font-size:.9rem;margin:14px 0}
+.doc{border:1px solid var(--line);padding:18px 20px;font-family:'Courier New',monospace;font-size:.9rem;background:#fcfbf7}
+footer{border-top:4px solid var(--navy);background:var(--soft);padding:16px;font-size:.8rem;color:var(--muted);display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px}
+footer details summary{cursor:pointer;color:var(--navy)}
+.err{text-align:center;padding:30px 10px}
+.poster{margin:18px 0;text-align:center}.poster img{max-width:100%;width:420px;height:auto;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.15)}.poster figcaption{font-size:.8rem;color:var(--muted);margin-top:6px}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem}
+.arch li{margin:6px 0}.num{color:var(--muted);font-size:.8rem}
+.doc p{margin:0 0 10px}.status{display:inline-block;font-size:.8rem;padding:1px 8px;border:1px solid var(--line);background:var(--soft)}
+ol.steps li{margin:4px 0}
+.err .code{font:700 clamp(3.5rem,10vw,6rem)/1 Georgia,serif;color:var(--line)}
+body.fog .wrap{filter:blur(1.4px) contrast(.75) brightness(1.08)}
+#fogmsg{display:none;position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:20;background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:.85rem;max-width:calc(100% - 32px);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+body.fog #fogmsg{display:block}
+#closed{position:fixed;inset:0;z-index:30;background:rgba(233,236,239,.97);display:none;align-items:center;justify-content:center;padding:16px;text-align:center}
+#closed.show{display:flex}
+#closed div{background:#fff;border:1px solid var(--line);padding:28px;max-width:30em}
+#closed a{font-size:.8rem;color:var(--muted)}
+
+/* --- mild 2000s --- */
+body{background:#c9d6e3 repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px);font-size:13px}
+html{font-size:13px}
+.wrap{max-width:900px;margin:14px auto;border:1px solid #7f9db9;box-shadow:0 0 12px rgba(0,0,0,.25)}
+header.head{background:linear-gradient(#ffffff,#dbe6f3 70%,#c5d6ea);border-bottom:3px solid #2b5797}
+.name b{color:#1c3f75;text-shadow:1px 1px 0 #fff}
+.nav{background:linear-gradient(#4a7cc0,#2b5797 55%,#1f4a85);border-top:1px solid #7ea4d9;padding:0 6px}
+.nav a{border-right:1px solid #1c3f75;box-shadow:inset 1px 0 0 rgba(255,255,255,.25);font-weight:700;font-size:12px;padding:8px 14px}
+.nav a:hover,.nav a.on{background:linear-gradient(#f7c766,#e8a317);color:#1d1d1d}
+.topbar{background:linear-gradient(#f4f7fb,#e3eaf3);font-size:11px}
+.topbar button{background:linear-gradient(#ffffff,#dfe7f1);border:1px solid #7f9db9;border-radius:2px;min-height:22px;font-size:11px}
+.search input{border:1px solid #7f9db9;font-size:12px;padding:3px 5px}
+.search button{background:linear-gradient(#5b8cd0,#2b5797);border:1px solid #1c3f75;border-radius:2px;padding:3px 10px;font-size:12px}
+aside .box{border:1px solid #9db3cf;background:#f6f9fc;border-radius:4px;overflow:hidden}
+aside .box h3{background:linear-gradient(#5f8fcf,#2f5d9e);font-size:12px;padding:5px 8px}
+aside .box h3::before{content:"» ";color:#f7c766}
+aside .alert h3{background:linear-gradient(#e0533f,#b3261e)}
+main h1{font-family:Verdana,Tahoma,sans-serif;font-size:18px;color:#1c3f75;border-bottom:2px solid #f0b43c}
+.news h2{font-size:14px}
+.news h2 a{color:#1c3f75}
+a{color:#0645ad}a:visited{color:#5a3696}
+.news{border-bottom:1px dashed #b8c7da}
+
+footer{background:linear-gradient(#e3eaf3,#cfdbea);border-top:3px solid #2b5797;font-size:11px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.badges span,.badges button{display:inline-block;width:88px;height:31px;border:1px solid #555;font:bold 9px/1.1 Verdana,sans-serif;padding:3px;box-sizing:border-box;text-align:center}
+.counter{background:#000;color:#ff3b3b;font-size:15px}
+
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.search{margin-left:0;width:100%}.search input{flex:1}}
+@media(max-width:600px){html{font-size:14px}.nav a{padding:10px 12px}}
+/* --- ukryta wersja z 31.12.1999 (klik w przycisk ROK 2000 READY) --- */
+html.y2k body{background:repeating-linear-gradient(0deg,rgba(204,170,90,.18) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(204,170,90,.18) 0 1px,transparent 1px 22px) #fffbe0;font:14px/1.45 'Times New Roman',Times,serif;color:#000}
+html.y2k{font-size:14px}
+html.y2k .wrap{max-width:800px;margin:12px auto;border:4px ridge #c0c0c0;box-shadow:none;background:#fff;display:grid;grid-template-columns:170px minmax(0,1fr)}
+html.y2k .topbar{grid-column:1/-1;background:#000080;color:#ffff00;font:11px Arial,sans-serif;border-bottom:2px solid #ffcc00}
+html.y2k .topbar a{color:#ffff00}
+html.y2k .topbar button{background:#d4d0c8;border:2px outset #ffffff;border-radius:0;color:#000;font:11px Arial,sans-serif;min-height:20px}
+html.y2k header.head{grid-column:1/-1;background:linear-gradient(90deg,#002a80,#0057c8 60%,#2a8cff);border-bottom:4px double #ffcc00;padding:12px}
+html.y2k .name small{color:#cfe0ff;font:11px Arial,sans-serif}
+html.y2k .name b{font:italic 900 30px/1.1 'Arial Black',Arial,sans-serif;letter-spacing:-.5px;background:linear-gradient(#fff6a0,#ffd400 45%,#ff7a00 55%,#ff2400);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 2px 0 #001a4d);transform:skewX(-6deg);display:inline-block;padding-right:6px;text-shadow:none}
+html.y2k .search input{border:2px inset #d4d0c8;border-radius:0;font:12px Arial,sans-serif}
+html.y2k .search button{background:#d4d0c8;color:#000;border:2px outset #fff;border-radius:0;font:bold 12px Arial,sans-serif}
+html.y2k .crumbs{grid-column:1/-1;background:#ffffcc;border-bottom:1px solid #999;font:11px Arial,sans-serif}
+html.y2k #sres{grid-column:1/-1}
+html.y2k .nav{grid-column:1;grid-row:5;display:flex;flex-direction:column;align-self:stretch;background:#c0c0c0;padding:8px 6px;gap:5px;border-right:2px groove #fff}
+html.y2k .nav a{background:linear-gradient(#f2f2f2,#b5b5b5);border:3px outset #e0e0e0;color:#000080;font:bold 12px Arial,sans-serif;padding:5px 7px;box-shadow:none}
+html.y2k .nav a::before{content:"► ";color:#cc0000}
+html.y2k .nav a.on,html.y2k .nav a:hover{border-style:inset;background:#ffff99;color:#cc0000}
+html.y2k .grid{grid-column:2;grid-row:5;grid-template-columns:minmax(0,1fr) 190px;gap:12px;padding:12px}
+html.y2k main h1{font:bold 22px 'Times New Roman',serif;color:#cc0000;border-bottom:3px groove #c0c0c0;padding-bottom:4px}
+html.y2k .news{border-bottom:2px groove #e0e0e0}
+html.y2k .news h2{font:bold 16px Arial,sans-serif}
+html.y2k .news h2 a{color:#0000ee;text-decoration:underline !important}
+html.y2k .meta{font:italic 11px Arial,sans-serif;color:#666}
+html.y2k a{color:#0000ee}
+html.y2k a:visited{color:#551a8b}
+html.y2k a:hover{color:#ff0000}
+html.y2k aside .box{border:2px outset #d4d0c8;border-radius:0;background:#fffff0;font:12px Arial,sans-serif}
+html.y2k aside .box h3{background:#000080;font:bold 11px Arial,sans-serif;padding:4px 6px}
+html.y2k aside .box h3::before{content:"■ ";color:#ffcc00}
+html.y2k aside .alert h3{background:#cc0000}
+html.y2k .cal .today{background:#cc0000}
+html.y2k .counter{background:#000;color:#00ff00;font:bold 16px 'Courier New',monospace;border:2px inset #888}
+html.y2k footer{grid-column:1/-1;grid-row:6;background:#000080;color:#e0e8ff;border-top:4px double #ffcc00;font:11px Arial,sans-serif}
+html.y2k footer a{color:#ffff66}
+html.y2k footer a:visited{color:#ffcc66}
+html.y2k footer details summary{color:#ffff66}
+html.y2k .oldnote{font:11px Arial,sans-serif;margin:0 0 6px}
+html.y2k .badges span{color:#000}
+html.y2k footer .badges span:nth-child(2){color:#fff}
+@media(max-width:760px){html.y2k .wrap{display:block}
+html.y2k footer{display:grid}
+html.y2k .nav{flex-direction:row;flex-wrap:wrap}
+html.y2k .nav a::before{content:""}
+html.y2k .grid{grid-template-columns:minmax(0,1fr)}}
+.oldnote{display:none}
+html.y2k .oldnote{display:block}
+.y2kbtn{cursor:pointer;font:inherit}
+
+</style>
+</head>
+<body>
+<div id="closed" role="dialog" aria-label="Strona nieczynna"><div><p><b>Strona internetowa Urzędu Miasta i Gminy Postojno jest nieczynna w czwartki.</b></p><p>Zapraszamy w piątek.</p><a href="#" id="goon">Kontynuuj mimo to (niezalecane)</a></div></div>
+<div id="fogmsg">Wersja kontrastowa została zastąpiona wersją mglistą zgodnie z uchwałą nr XII/4/99. <a href="#" id="fogoff">Wyłącz</a></div>
+<div class="wrap">
+<div class="topbar"><span>Dziś jest: piątek, 31 grudnia 1999 r., godz. 23:59</span>
+<span class="tools">Rozmiar tekstu: <button data-fs="15" aria-label="Tekst normalny">A</button><button data-fs="17" aria-label="Tekst większy">A+</button><button data-fs="19" aria-label="Tekst największy">A++</button>
+<button id="fogbtn" aria-pressed="false">Wersja kontrastowa</button> <a href="bip.html">BIP</a></span></div>
+<header class="head"><svg width="72" height="86" viewBox="0 0 72 86" role="img" aria-label="Herb Gminy Postojno">
+<path d="M4 4h64v40c0 22-16 34-32 40C20 78 4 66 4 44z" fill="#2b5fa3" stroke="#163a62" stroke-width="2"/>
+<g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".92">
+<path d="M12 16q6-5 12 0t12 0t12 0t12 0"/><path d="M12 25q6-5 12 0t12 0t12 0t12 0"/></g>
+<rect x="22" y="36" width="28" height="30" fill="#fff"/><rect x="22" y="36" width="28" height="8" fill="#b3261e"/>
+<text x="36" y="61" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#1d1d1d">31</text>
+</svg><div class="name"><small>Oficjalna strona internetowa</small><b>Urząd Miasta i Gminy Postojno</b><small>Gmina miejsko-wiejska</small></div>
+<form class="search" id="search" role="search"><label for="q" style="position:absolute;left:-9999px">Szukaj</label><input id="q" type="search" placeholder="Szukaj w serwisie"><button>Szukaj</button></form></header>
+<nav class="nav" aria-label="Menu główne"><a href="index.html">Aktualności</a><a href="urzad.html">Urząd</a><a href="rada.html" class=on>Rada Miejska</a><a href="mieszkancy.html">Dla mieszkańca</a><a href="bip.html">BIP</a><a href="403.html#wybory">Wybory</a><a href="kontakt.html">Kontakt</a></nav>
+<div class="crumbs">Jesteś tutaj: <a href="index.html">Strona główna</a> › Rada Miejska</div>
+<p id="sres" class="note" hidden style="margin:12px 16px 0"></p>
+<div class="grid"><main><h1>Rada Miejska</h1>
+<p>Rada Miejska w Postojnie obraduje w sali obrad Urzędu, wyposażonej w jedno okno i jedne drzwi. Radni zrzeszeni są w Klubie przy Oknie i Klubie przy Drzwiach.</p>
+<h2>Skład Rady</h2>
+<div class="scroll"><table class="t"><tr><th>Radny</th><th>Klub</th></tr>
+<tr><td>Zenon Bartoszek</td><td>przy Oknie</td></tr>
+<tr><td>Teresa Wilkosz</td><td>przy Drzwiach</td></tr>
+<tr><td>Marian Tomala</td><td>przy Oknie (do przerwy), przy Drzwiach (po przerwie)</td></tr>
+<tr><td>Halina Gierczak</td><td>przy tym, który ma większość</td></tr>
+<tr><td>Edward Kulesza</td><td>przy ścianie</td></tr>
+<tr><td><span class="red">Xxxxxx Xxxxxxx</span></td><td>krzesło nr 7</td></tr></table></div>
+<p style="font-size:.85rem;color:#555">Skład klubów aktualizowany jest po każdej sesji. Ostatnia aktualizacja: w trakcie sesji.</p>
+<h2>Transmisja sesji</h2>
+<div style="background:#111;color:#ccc;aspect-ratio:16/9;max-width:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.9rem">Transmisja niedostępna.<br>Sesja trwa.</div>
+<h2>Najbliższa sesja</h2>
+<p>31 grudnia 1999 r., godz. 23.00 (w toku).</p>
+<p><a href="bip.html">Uchwały Rady Miejskiej »</a></p></main><aside>
+<div class="box alert"><h3>Komunikat</h3><div id="kom">W związku z awarią czwartku czwartek zostanie odpracowany w niedzielę w godz. 6.00–22.00.</div></div>
+<div class="box"><h3>Kalendarz</h3><div><p style="margin:0 0 6px;text-align:center"><b>Grudzień 1999</b></p><table class="cal" aria-label="Grudzień 1999"><tr><th>Pn</th><th>Wt</th><th>Śr</th><th>Cz</th><th>Pt</th><th>So</th><th>Nd</th></tr><tr><td></td><td></td><td>1</td><td class="thu">2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>6</td><td>7</td><td>8</td><td class="thu">9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>13</td><td>14</td><td>15</td><td class="thu">16</td><td>17</td><td>18</td><td>19</td></tr><tr><td>20</td><td>21</td><td>22</td><td class="thu">23</td><td>24</td><td>25</td><td>26</td></tr><tr><td>27</td><td>28</td><td>29</td><td class="thu">30</td><td class="today">31</td><td></td><td></td></tr></table></div></div>
+<div class="box"><h3>Pogoda</h3><div>Mgła. Widoczność: według potrzeb Urzędu.</div></div>
+<div class="box"><h3>Liczba mieszkańców</h3><div><b>2 417</b><br><span style="font-size:.8rem;color:#555">Stan ewidencyjny: 2 418. Różnicę prosimy zgłaszać w pokoju 13.</span></div></div>
+<div class="box"><h3>Licznik odwiedzin</h3><div>Jesteś naszym gościem nr<br><span class="counter" id="cnt">001999</span></div></div>
+</aside></div>
+<footer>
+<div><b>Urząd Miasta i Gminy Postojno</b><br>ul. Urzędowa 1, 05-999 Postojno<br>Tel. (0-22) 000-00-00 (nieczynny w czwartki)<br>E-mail: w trakcie nadawania</div>
+<div><a href="404.html">Deklaracja dostępności</a><br><a href="nota-prawna.html">Nota prawna</a><br><a href="404.html">Mapa strony</a><br><a href="403.html#rodo">Klauzula informacyjna RODO</a></div>
+<div><details><summary>Polityka cookies</summary>Gmina nie używa ciasteczek. Ciasteczka używają gminy.</details><p class="oldnote">Najlepiej oglądać w Internet Explorer 5.0 w rozdzielczości 800×600.<br><a href="404.html">Dodaj do Ulubionych</a> | <a href="404.html">Ustaw jako stronę startową</a> | <a href="404.html">Księga gości</a></p><div class="badges"><button type="button" class="y2kbtn" id="y2k" aria-label="ROK 2000 READY" style="width:88px;height:31px;border:1px solid #555;background:#ffcc00;color:#000;font:bold 9px/1.1 Verdana,sans-serif;padding:3px">ROK 2000<br>READY ✓</button><span style="background:#2b5797;color:#fff">IE 5.0<br>800×600</span><span style="background:#e8e8e8">STRONA<br>W BUDOWIE</span></div>© Urząd Miasta i Gminy Postojno 1999. Ostatnia aktualizacja strony: <span id="upd">31.12.1999</span></div>
+<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px">Serwis ma charakter satyryczny. Gmina Postojno, jej mieszkańcy, urzędnicy i mgła są fikcyjni. Wszelka zbieżność z rzeczywistością jest przypadkowa i podlega zgłoszeniu w pokoju 13.</div>
+</footer>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const n=(parseInt(store.get('zb-visits')||'0',10)||0)+1;store.set('zb-visits',String(n));
+const cnt=$('#cnt');if(cnt)cnt.textContent=String(1998+n).padStart(6,'0');
+const upd=$('#upd');if(upd){const d=new Date();upd.textContent='31.12.1999 ('+d.toLocaleDateString('pl-PL')+')';}
+let size=15;document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{size=+b.dataset.fs;document.documentElement.style.fontSize=size+'px';}));
+const fogBtn=$('#fogbtn');if(fogBtn)fogBtn.addEventListener('click',()=>{document.body.classList.toggle('fog');fogBtn.setAttribute('aria-pressed',document.body.classList.contains('fog'));});
+const fogOff=$('#fogoff');if(fogOff)fogOff.addEventListener('click',e=>{e.preventDefault();document.body.classList.remove('fog');});
+const sf=$('#search');if(sf)sf.addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();const r=$('#sres');r.hidden=false;r.textContent=q?'Wyniki wyszukiwania dla „'+q+'”: 0. Nie znaleziono również innych wyników.':'Prosimy wpisać szukaną frazę. Pustych fraz Urząd nie wyszukuje od 1999 r.';});
+const kom=$('#kom');if(kom){const d=(new Date().getDay()+3)%7;const ago=['','W dniu wczorajszym','Przedwczoraj','3 dni temu','4 dni temu','5 dni temu','6 dni temu'];
+const tail=['Trwa awaria czwartku. Prosimy zachować spokój i nie korzystać z czwartku do odwołania.',' wystąpiła awaria czwartku. Czwartek zostanie odpracowany w niedzielę w godz. 6.00–22.00.',' wystąpiła awaria czwartku. Czwartek zostanie odpracowany w niedzielę w godz. 6.00–22.00.',' wystąpiła awaria czwartku. Odpracowanie czwartku trwa dziś w godz. 6.00–22.00. Prosimy nie przeszkadzać.',' wystąpiła awaria czwartku. Odpracowanie czwartku zostało przełożone na najbliższą niedzielę.',' wystąpiła awaria czwartku. Odpracowanie czwartku zostało przełożone na najbliższą niedzielę.',' wystąpiła awaria czwartku. Uprzejmie informujemy, że jutro wystąpi kolejny czwartek. Za ewentualną awarię nie przepraszamy.'];
+kom.textContent=ago[d]+tail[d];}
+const y2k=$('#y2k');if(y2k)y2k.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('y2k');store.set('zb-y2k',on?'1':'0');});
+const closed=$('#closed');let seen=false;try{seen=sessionStorage.getItem('zb-thu')==='1'}catch(e){}
+if(closed&&new Date().getDay()===4&&!seen){closed.classList.add('show');$('#goon').addEventListener('click',e=>{e.preventDefault();closed.classList.remove('show');try{sessionStorage.setItem('zb-thu','1')}catch(err){}});}
+}
+</script>
+</body>
+</html>
