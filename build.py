@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Buduje statyczną stronę Urzędu Miasta i Gminy Postojno do katalogu site/."""
+"""Buduje statyczną stronę Urzędu Miasta i Gminy Postojno do katalogu docs/."""
 import calendar
 import os
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
 os.makedirs(OUT, exist_ok=True)
 
 CSS = """
