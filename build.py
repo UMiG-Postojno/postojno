@@ -128,8 +128,9 @@ SIDEBAR = f"""<aside>
 
 FOOTER = """<footer>
 <div><b>Urząd Miasta i Gminy Postojno</b><br>ul. Urzędowa 1, 05-999 Postojno<br>Tel. (0-22) 000-00-00 (nieczynny w czwartki)<br>E-mail: w trakcie nadawania</div>
-<div><a href="404.html">Deklaracja dostępności</a><br><a href="404.html">Mapa strony</a><br><a href="403.html#rodo">Klauzula informacyjna RODO</a></div>
+<div><a href="404.html">Deklaracja dostępności</a><br><a href="nota-prawna.html">Nota prawna</a><br><a href="404.html">Mapa strony</a><br><a href="403.html#rodo">Klauzula informacyjna RODO</a></div>
 <div><details><summary>Polityka cookies</summary>Gmina nie używa ciasteczek. Ciasteczka używają gminy.</details>© Urząd Miasta i Gminy Postojno 1979. Ostatnia aktualizacja strony: <span id="upd">14.03.1979</span></div>
+<div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px">Serwis ma charakter satyryczny. Gmina Postojno, jej mieszkańcy, urzędnicy i mgła są fikcyjni. Wszelka zbieżność z rzeczywistością jest przypadkowa i podlega zgłoszeniu w pokoju 13.</div>
 </footer>"""
 
 SCRIPT_COMMON = """
@@ -683,6 +684,15 @@ page("druk-zaswiadczenie.html", "Wniosek o nieistnieniu", '<a href="mieszkancy.h
 page("403.html", "Odmowa dostępu", "Odmowa dostępu", E403, None, E403_JS, sidebar=False)
 page("404.html", "Strona nie istnieje", "Strona nie istnieje", E404, None, E404_JS, sidebar=False)
 page("kontakt.html", "Kontakt – Gmina Postojno", "Kontakt", KONTAKT, "kontakt.html", KONTAKT_JS)
+
+
+NOTA = """<h1>Nota prawna</h1>
+<p>Niniejszy serwis jest utworem satyrycznym. Gmina Postojno, miasto Postojno, sołectwa Wilgocin, Oparowo i Mgliszewo oraz wszystkie osoby, instytucje, uchwały, dokumenty i zdarzenia opisane w serwisie są fikcyjne.</p>
+<p>Serwis nie jest stroną internetową żadnego organu administracji publicznej i nie jest z żadnym takim organem powiązany. Treści serwisu nie stanowią informacji publicznej. Biuletyn Informacji Publicznej prezentowany w serwisie nie jest Biuletynem Informacji Publicznej.</p>
+<p>Wszelkie podobieństwo do rzeczywistych osób, gmin, urzędów i zdarzeń jest przypadkowe.</p>
+<p>Jeśli mimo to rozpoznają Państwo w serwisie swoją gminę, Urząd uprzejmie prosi o zachowanie spokoju.</p>
+<p style="font-size:.85rem;color:#555">Kontakt w sprawach serwisu: sekretariat@postojno.gmina.pl</p>"""
+page("nota-prawna.html", "Nota prawna – Postojno", "Nota prawna", NOTA, None)
 
 import shutil
 IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "obrazy")
